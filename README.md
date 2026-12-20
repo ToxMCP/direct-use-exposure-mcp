@@ -1,32 +1,40 @@
 # Direct-Use Exposure MCP
 
-This repository prepares v0.3.2 on stable MCP SDK2, with verified legacy client
-compatibility and stateless modern discovery/HTTP support. This maintenance
-release includes reviewed workflow and PBPK correspondence fixes; package
-publication remains a separate step. See the [migration guide](docs/mcp-sdk2-migration.md)
-for hosted allowlists, Python embedding changes, and the compatibility gates.
-
 [![CI](https://github.com/ToxMCP/direct-use-exposure-mcp/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ToxMCP/direct-use-exposure-mcp/actions/workflows/ci.yml)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Release](https://img.shields.io/github/v/release/ToxMCP/direct-use-exposure-mcp?sort=semver)](https://github.com/ToxMCP/direct-use-exposure-mcp/releases)
 [![Status](https://img.shields.io/badge/Status-Ready%20with%20Known%20Limitations-2E8B57)](#release-verification)
 [![Python](https://img.shields.io/badge/Python-3.12%2B-3776AB?logo=python&logoColor=white)](https://www.python.org/)
 
-> Part of **ToxMCP** Suite → https://github.com/ToxMCP/toxmcp
+**Direct-Use Exposure MCP helps safety assessors estimate exposure from everyday products.** Ask an AI assistant to compare skin contact, inhalation and incidental ingestion, or see how several products contribute to daily exposure.
 
-**Public MCP server for auditable deterministic exposure screening in regulatory and scientific AI workflows.**
-It turns product-use assumptions into reproducible dermal, direct-use/incidental oral,
-inhalation, jurisdictional-comparison, and aggregate external-dose scenarios with explicit
-provenance, limitations, quality flags, and fit-for-purpose guidance. It also exports
-structured evidence objects and PBPK-ready handoff payloads without taking over PBPK
-execution, WoE synthesis, BER, PoD derivation, or final risk decisions.
+Review the assumptions behind each estimate and pass external doses to [PBPK MCP](https://github.com/ToxMCP/pbpk-mcp) to explore internal exposure.
 
-Use it when you need:
+[Quick start](#quick-start) · [Exposure review worksheets](./docs/exposure_review_workflow.md) · [ToxMCP suite](https://github.com/ToxMCP/toxmcp)
 
-- a stable, inspectable external-dose object rather than free-text exposure reasoning
-- governed defaults and explicit scenario assumptions that can survive review
-- deterministic cross-jurisdiction comparisons without black-box probabilistic overclaiming
-- clean handoffs into PBPK or broader ToxMCP orchestration layers
+<details>
+<summary>Can a new nozzle use a third less cleaner and still increase inhalation exposure?</summary>
+
+A product team is testing two nozzles for the same household cleaner. Each gram contains 10 mg of the ingredient under review. In this **fictional example**, the new nozzle uses less cleaner but releases a larger fraction of the ingredient into the air.
+
+| Nozzle | Cleaner per use | Assumed airborne fraction | Estimated mass inhaled in 15 min |
+| --- | ---: | ---: | ---: |
+| Original | 12 g | 1% | 23.1 µg |
+| New | 8 g | 2% | 30.8 µg |
+
+**The estimated inhaled mass rises by a third.** The two-zone model holds the room, ventilation and breathing rate constant. At an airborne fraction of **1.5%** for the new nozzle, the estimates match.
+
+Before claiming lower exposure, measure how much of the ingredient each nozzle releases into the air under the same conditions.
+
+</details>
+
+At [in4R](https://www.in4r.ai/services/next-generation-risk-assessment), [Ivo Djidrovski, PhD](https://www.in4r.ai/founder) helps product teams identify which exposure assumptions to test when a formulation or delivery system changes.
+
+This repository prepares v0.3.2 on stable MCP SDK2, with verified legacy client
+compatibility and stateless modern discovery/HTTP support. This maintenance
+release includes reviewed workflow and PBPK correspondence fixes; package
+publication remains a separate step. See the [migration guide](docs/mcp-sdk2-migration.md)
+for hosted allowlists, Python embedding changes, and the compatibility gates.
 
 ## Architecture
 
