@@ -30,7 +30,7 @@ Before claiming lower exposure, measure how much of the ingredient each nozzle r
 
 At [in4R](https://www.in4r.ai/services/next-generation-risk-assessment), [Ivo Djidrovski, PhD](https://www.in4r.ai/founder) helps product teams identify which exposure assumptions to test when a formulation or delivery system changes.
 
-This repository prepares v0.3.2 on stable MCP SDK2, with verified legacy client
+Version 0.3.2 runs on stable MCP SDK2, with verified legacy client
 compatibility and stateless modern discovery/HTTP support. This maintenance
 release includes reviewed workflow and PBPK correspondence fixes; package
 publication remains a separate step. See the [migration guide](docs/mcp-sdk2-migration.md)
